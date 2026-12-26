@@ -1,115 +1,90 @@
 {
-    "name": "react-vt-table",
-    "version": "0.8.4",
-    "main": "dist/index.cjs.js",
-    "module": "dist/index.esm.js",
-    "files": [
-        "dist",
-        "README.md"
-    ],
-    "engines": {
-        "node": ">=8",
-        "npm": ">=5"
+  "name": "react-vt-table",
+  "version": "1.0.0",
+  "description": "Virtualized React table with resizable columns, custom renderers and auto-scroll",
+  "keywords": [
+    "react",
+    "react-component",
+    "react-window",
+    "table",
+    "virtual",
+    "virtualized"
+  ],
+  "homepage": "https://github.com/avin/react-vt-table",
+  "bugs": {
+    "url": "https://github.com/avin/react-vt-table/issues"
+  },
+  "license": "MIT",
+  "author": "Avin Grape <carcinogen75@gmail.com> (https://github.com/avin/)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avin/react-vt-table.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/avin/react-vt-table"
-    },
-    "keywords": [
-        "react",
-        "table",
-        "reactjs",
-        "react-component",
-        "virtual",
-        "virtualized",
-        "header"
-    ],
-    "lint-staged": {
-        "linters": {
-            "*.{js,json,css,md}": [
-                "prettier --write",
-                "git add"
-            ]
-        }
-    },
-    "husky": {
-        "hooks": {
-            "pre-commit": "lint-staged"
-        }
-    },
-    "scripts": {
-        "build:demo": "npm run clean:demo && build-storybook -o demo",
-        "build:dist": "npm run clean:dist && rollup -c",
-        "clean:demo": "rimraf demo",
-        "clean:dist": "rimraf dist",
-        "deploy": "gh-pages -d demo -r https://github.com/avin/react-vt-table",
-        "postpublish": "npm run deploy",
-        "precommit": "lint-staged",
-        "prepare": "npm run build:dist",
-        "predeploy": "npm run build:demo",
-        "prettier": "prettier --write '{src}/**/*.js'",
-        "storybook": "start-storybook -p 9009",
-        "start": "rollup -c -w",
-        "test": "cross-env CI=1 react-scripts test --env=jsdom",
-        "test:watch": "react-scripts test --env=jsdom"
-    },
-    "dependencies": {
-        "@babel/runtime": "^7.3.1",
-        "classnames": "^2.2.6",
-        "memoize-one": "^5.0.0",
-        "react-draggable": "^3.1.1",
-        "react-window": "^1.5.1"
-    },
-    "peerDependencies": {
-        "react": "^15.0.0 || ^16.0.0",
-        "react-dom": "^15.0.0 || ^16.0.0"
-    },
-    "devDependencies": {
-        "@avinlab/react-size-me": "^1.1.5",
-        "@babel/core": "^7.0.0",
-        "@babel/plugin-proposal-class-properties": "^7.3.0",
-        "@babel/plugin-transform-runtime": "^7.0.0",
-        "@babel/preset-env": "^7.3.1",
-        "@babel/preset-flow": "^7.0.0",
-        "@babel/preset-react": "^7.0.0",
-        "@fortawesome/fontawesome-svg-core": "^1.2.15",
-        "@fortawesome/free-solid-svg-icons": "^5.7.2",
-        "@fortawesome/react-fontawesome": "^0.1.4",
-        "@storybook/addon-actions": "^4.1.11",
-        "@storybook/addon-links": "^4.1.11",
-        "@storybook/addons": "^4.1.11",
-        "@storybook/react": "^4.1.11",
-        "babel-core": "^7.0.0-bridge.0",
-        "babel-loader": "^8.0.5",
-        "babel-plugin-annotate-pure-calls": "^0.4.0",
-        "babel-plugin-flow-react-proptypes": "^25.0.0",
-        "cpr": "^3.0.1",
-        "cross-env": "^5.1.4",
-        "enzyme": "^3.7.0",
-        "enzyme-adapter-react-16": "^1.9.1",
-        "eslint-config-prettier": "^4.0.0",
-        "flow-bin": "^0.93.0",
-        "gh-pages": "^2.0.1",
-        "husky": "^1.1.3",
-        "immutable": "^4.0.0-rc.12",
-        "jest-environment-enzyme": "^7.0.1",
-        "jest-enzyme": "^7.0.1",
-        "lint-staged": "^8.1.4",
-        "prettier": "^1.16.4",
-        "prop-types": "^15.7.2",
-        "react": "^16.8.1",
-        "react-dom": "^16.8.1",
-        "react-json-tree": "^0.11.2",
-        "react-scripts": "^2.1.5",
-        "react-test-renderer": "^16.8.1",
-        "rimraf": "^2.6.3",
-        "rollup": "^1.1.2",
-        "rollup-plugin-babel": "^4.3.2",
-        "rollup-plugin-commonjs": "^9.2.0",
-        "rollup-plugin-copy": "^0.2.3",
-        "rollup-plugin-node-resolve": "^4.0.0",
-        "rollup-plugin-size-snapshot": "^0.8.0",
-        "sass-loader": "^7.1.0",
-        "sinon": "^7.2.3"
-    }
+    "./style.css": "./dist/style.css",
+    "./dist/style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "vite demo",
+    "build": "tsdown",
+    "build:demo": "vite build demo",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check:package": "publint --strict && attw --pack . --exclude-entrypoints style.css dist/style.css",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run check:package",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "react-window": "^2.5.7"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "immutable": "^5.2.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "playwright": "^1.66.1",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vitest-browser-react": "^2.3.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
 }

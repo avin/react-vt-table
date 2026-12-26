@@ -1,0 +1,97 @@
+.VTContainer {
+  position: relative;
+  color: var(--vt-color, inherit);
+}
+
+.VTList {
+  overflow-y: scroll !important;
+}
+
+.VTHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-bottom: 2px solid var(--vt-header-border-color, #5c7080);
+  background-color: var(--vt-header-background, #e1e8ed);
+  font-weight: bold;
+}
+
+.VTRow {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.VTRowOdd {
+  background-color: var(--vt-row-background, #fff);
+}
+
+.VTRowEven {
+  background-color: var(--vt-row-alt-background, #f5f8fa);
+}
+
+.VTCell,
+.VTHeaderCell {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.VTHeaderCell {
+  border-right: 1px solid var(--vt-header-cell-border-color, #bfccd6);
+}
+
+.VTHeaderCell:last-of-type {
+  border-right: 0;
+}
+
+.VTCell {
+  border-right: 1px solid var(--vt-cell-border-color, #e1e8ed);
+  border-bottom: 1px solid var(--vt-row-border-color, #ced9e0);
+}
+
+.VTCellContent {
+  overflow: hidden;
+  padding: 0 0.5em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.VTColumnResizer {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  z-index: 20;
+  width: 6px;
+  height: 100%;
+  background-color: var(--vt-resizer-color, #1f4b99);
+  opacity: 0;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.VTColumnResizer:hover {
+  opacity: 0.1;
+}
+
+.VTColumnResizerActive {
+  z-index: 999;
+  opacity: 0.5 !important;
+  transition: opacity 200ms;
+}
+
+.VTNoItemsLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vt-no-items-color, #bdbdbd);
+}

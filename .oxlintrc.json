@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "unicorn/consistent-function-scoping": "off"
+  },
+  "ignorePatterns": ["dist", "demo/dist"],
+  "overrides": [
+    {
+      "files": ["test/**"],
+      "rules": {
+        "react/no-unstable-nested-components": "off",
+        "vitest/no-standalone-expect": "off"
+      }
+    }
+  ]
+}

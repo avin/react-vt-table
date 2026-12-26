@@ -1,130 +1,178 @@
-# React-VT-Table
+# react-vt-table
 
-Table realisation based on [react-window](https://github.com/bvaughn/react-window) library.
+[![npm](https://img.shields.io/npm/v/react-vt-table)](https://www.npmjs.com/package/react-vt-table)
+[![CI](https://github.com/avin/react-vt-table/actions/workflows/ci.yml/badge.svg)](https://github.com/avin/react-vt-table/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/npm/l/react-vt-table)](LICENSE)
 
-## Features
+React table that renders only visible rows, so 100,000 of them scroll smoothly. Based on [react-window](https://github.com/bvaughn/react-window).
 
--   Efficiently rendering large tables.
--   Allow custom renderers for row, cell, and header.
--   Built-in resize columns.
--   Built-in auto-scrolling.
--   Easy to add your own sorting and selecting mechanisms (see examples).
--   Works with Immutable.Iterable data lists or native arrays of objects.
+- Resizable columns
+- Custom rows, cells and headers, rows of different height
+- Auto-scroll for logs and other growing lists
+- Arrays of objects and Immutable.js collections
 
-## Installation
+[Live demo](https://avin.github.io/react-vt-table/) ([source](demo/src/examples))
+
+## Install
 
 ```sh
 npm install react-vt-table
 ```
 
-## Demo
+Requires React 18 or newer. TypeScript types are included.
 
-Here are [some live examples](https://avin.github.io/react-vt-table?selectedKind=Table).
+## Usage
 
-## Examples
+```tsx
+import { Column, Table } from 'react-vt-table';
+import 'react-vt-table/style.css';
 
-Check out `./src/stories` folder to find some code examples.
+const users = [
+  { name: 'Ada', city: 'London' },
+  { name: 'Linus', city: 'Helsinki' },
+];
 
-## Styling
-
-You can use built-in CSS style:
-
-```js
-import 'react-vt-table/dist/style.css';
+const Users = () => (
+  <Table width={600} height={400} data={users}>
+    <Column label="Name" dataKey="name" width={200} />
+    <Column label="City" dataKey="city" cellRenderer={({ rowData }) => <b>{rowData.city}</b>} />
+  </Table>
+);
 ```
 
-or create your own using existing one
+Columns without `width` share the remaining space.
 
-## API
+### Sorting
 
-### `<Table />`
+The table does not change your data. Sort it yourself and show the order with `sortIndicatorRenderer`:
 
-#### Props
+```tsx
+const [isDescending, setIsDescending] = useState(false);
+const sorted = useMemo(
+  () => users.toSorted((a, b) => a.name.localeCompare(b.name) * (isDescending ? -1 : 1)),
+  [isDescending],
+);
 
-| Property              | Type               | Required? | Description                                                                                                                   |
-| :-------------------- | :----------------- | :-------: | :---------------------------------------------------------------------------------------------------------------------------- |
-| width                 | Number             |     ✓     | Table width.                                                                                                                  |
-| height                | Number             |     ✓     | Table height.                                                                                                                 |
-| headerHeight          | Number or Func     |           | Table header height (Default: 30).                                                                                            |
-| rowHeight             | Number or Func     |           | Table row height (Default: 30). <br>Function params: `(rowIndex)`.                                                            |
-| data                  | Immutable.Iterable |     ✓     | Data list for table content.                                                                                                  |
-| rowClassName          | Func               |           | Row className determine function. <br>Function params: `(rowIndex)`.                                                          |
-| rowRenderer           | Func               |           | Personal row renderer function. <br>Function params: see `<Row />` props.                                                     |
-| sortIndicatorRenderer | Func               |           | Sort indicator render function. <br>Function params: `({ dataKey, columnIndex })`.                                            |
-| onHeaderClick         | Func               |           | Click Mouse action on header row. <br>Function params: `(event, { dataKey, columnIndex })`.                                   |
-| onHeaderDoubleClick   | Func               |           | Double Click Mouse action on header row. <br>Function params: `(event, { dataKey, columnIndex })`.                            |
-| onHeaderMouseOver     | Func               |           | Mouse Over action on header row. <br>Function params: `(event, { dataKey, columnIndex })`.                                    |
-| onHeaderMouseOut      | Func               |           | Mouse Out action on header row. <br>Function params: `(event, { dataKey, columnIndex })`.                                     |
-| onHeaderRightClick    | Func               |           | Right Click Mouse action on header row. <br>Function params: `(event, { dataKey, columnIndex })`.                             |
-| onRowClick            | Func               |           | Click Mouse action on table row. <br>Function params: `(event, { dataKey, columnIndex })`.                                    |
-| onRowDoubleClick      | Func               |           | Double Click Mouse action on table row. <br>Function params: `(event, { dataKey, columnIndex })`.                             |
-| onRowMouseOver        | Func               |           | Mouse Over action on table row. <br>Function params: `(event, { dataKey, columnIndex })`.                                     |
-| onRowMouseOut         | Func               |           | Mouse Out action on table row. <br>Function params: `(event, { dataKey, columnIndex })`.                                      |
-| onRowMouseDown        | Func               |           | Mouse Down action on table row. <br>Function params: `(event, { dataKey, columnIndex })`.                                     |
-| onRowMouseUp          | Func               |           | Mouse Up action on table row. <br>Function params: `(event, { dataKey, columnIndex })`.                                       |
-| onRowRightClick       | Func               |           | Right Click Mouse action on table row. <br>Function params: `(event, { dataKey, columnIndex })`.                              |
-| onScroll              | Func               |           | Action on table scroll. <br>Function params: See [React-Window's docs](https://react-window.now.sh/#/api/FixedSizeList).      |
-| onResizeColumn        | Func               |           | Action on change column width. <br>Function params: `({ dataKey, columnIndex, resizeDiff, newWidth })`.                       |
-| overflowWidth         | Number             |           | Width of vertical table overflow.                                                                                             |
-| minColumnWidth        | Number             |           | Minimal column width.                                                                                                         |
-| maxColumnWidth        | Number             |           | Maximum column width.                                                                                                         |
-| dynamicColumnWidth    | Bool               |           | Dynamic width for columns that was not resized.                                                                               |
-| listProps             | Object             |           | Props for inner `react-window` list component. @see See [React-Windows docs](https://react-window.now.sh/#/api/FixedSizeList) |
-| noItemsLabel          | Node               |           | No items in data list label.                                                                                                  |
-| disableHeader         | Bool               |           | Hide table header row.                                                                                                        |
-| autoScroll            | Bool               |           | Auto scroll to list bottom.                                                                                                   |
-| className             | String             |           | Optional custom CSS class name to attach to root container element.                                                           |
-| id                    | String             |           | Optional custom id to attach to root container element.                                                                       |
+<Table
+  width={600}
+  height={400}
+  data={sorted}
+  onHeaderClick={() => setIsDescending(!isDescending)}
+  sortIndicatorRenderer={({ dataKey }) => dataKey === 'name' && (isDescending ? '▼' : '▲')}
+>
+  <Column label="Name" dataKey="name" />
+</Table>;
+```
 
-#### Methods
+[The first demo example](demo/src/examples/Requests.tsx) sorts by several columns, filters and selects rows.
 
-**scrollTo(scrollOffset: number): void**
+### Custom rows
 
-**scrollToItem(index: number, align: string = "auto"): void**
+`rowRenderer` draws the whole row. Return `<Row {...props} />` to keep the default one:
 
-For more info see [React-Window's docs](https://react-window.now.sh/#/api/FixedSizeGrid)
+```tsx
+<Table
+  width={600}
+  height={400}
+  data={items}
+  rowHeight={(index) => (items[index].isHeading ? 40 : 30)}
+  rowRenderer={(props) =>
+    items[props.index].isHeading ? (
+      <h3 style={props.style}>{items[props.index].title}</h3>
+    ) : (
+      <Row {...props} />
+    )
+  }
+>
+  …
+</Table>
+```
 
-### `<Column />`
+Always pass `style` to your element: it positions the row. `props.data.rowProps` has what the default row uses: `columns`, `getRowData(rowIndex)`, `getCellValue({ rowData, dataKey })`, `getRowWidth()`, `getColumnWidth(columnIndex)`, `rowClassName` and mouse handlers. The handlers read the row index from the `data-row-index` attribute.
 
-#### Props
+### Colors
 
-| Property                 | Type   | Required? | Description                                                                                   |
-| :----------------------- | :----- | :-------: | :-------------------------------------------------------------------------------------------- |
-| cellRenderer             | Func   |           | Content cell render function. <br>Function params: `({ dataKey, rowData, columnIndex })`.     |
-| columnHeaderCellRenderer | Func   |           | Column header cell render function. <br>Function params: `({ label, dataKey, columnIndex })`. |
-| dataKey                  | String |           | Field key containing data.                                                                    |
-| width                    | Number |           | Default column width in pixels.                                                               |
+Override the CSS variables:
 
-### `<Row />`
+```css
+.my-table {
+  --vt-color: #dfe3e6;
+  --vt-header-background: #1d2125;
+  --vt-header-border-color: #2f353a;
+  --vt-header-cell-border-color: #2f353a;
+  --vt-row-background: #15181b;
+  --vt-row-alt-background: #1a1e21;
+  --vt-row-border-color: #22272b;
+  --vt-cell-border-color: #22272b;
+  --vt-resizer-color: #5cc9b5;
+  --vt-no-items-color: #8f9aa3;
+}
+```
 
-Use `Row` component only if you want to low modify your table rows. (See example `./srs/stories/rowRenderer.js`)
+## `<Table />`
 
-#### Props
+| Prop                    | Type                                                                    | Default      | Description                                                                              |
+| ----------------------- | ----------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------- |
+| `width`                 | `number`                                                                | required     | Table width                                                                              |
+| `height`                | `number`                                                                | required     | Table height, header included                                                            |
+| `data`                  | array or `Immutable.List`                                               | required     | Rows: plain objects, Immutable `Map` or `Record`                                         |
+| `headerHeight`          | `number \| () => number`                                                | `30`         | Header height                                                                            |
+| `rowHeight`             | `number \| (rowIndex) => number`                                        | `30`         | Row height                                                                               |
+| `rowClassName`          | `(rowIndex) => string`                                                  |              | Additional class of a row                                                                |
+| `rowRenderer`           | `(props) => ReactNode`                                                  |              | Draws a row, see [Custom rows](#custom-rows)                                             |
+| `sortIndicatorRenderer` | `({ dataKey, columnIndex }) => ReactNode`                               |              | Draws a sort indicator in a header cell                                                  |
+| `overflowWidth`         | `number`                                                                | `17`         | Space reserved for the vertical scrollbar                                                |
+| `minColumnWidth`        | `number`                                                                | `30`         | Minimum column width                                                                     |
+| `maxColumnWidth`        | `number`                                                                |              | Maximum width when resizing                                                              |
+| `dynamicColumnWidth`    | `boolean`                                                               | `false`      | Columns without `width` keep filling the table while others are resized                  |
+| `autoScroll`            | `boolean`                                                               | `false`      | Keep the last row in view until the user scrolls up                                      |
+| `noItemsLabel`          | `ReactNode`                                                             | `'No items'` | Shown when there are no rows                                                             |
+| `disableHeader`         | `boolean`                                                               | `false`      | Hide the header                                                                          |
+| `listProps`             | `object`                                                                |              | Props for the inner [`List`](https://react-window.vercel.app/list/props) of react-window |
+| `className`, `id`       | `string`                                                                |              | Attributes of the container                                                              |
+| `onScroll`              | `({ scrollDirection, scrollOffset, scrollUpdateWasRequested }) => void` |              | Vertical scroll. `scrollUpdateWasRequested` is `false` when the user scrolls             |
+| `onResizeColumn`        | `({ dataKey, columnIndex, resizeDiff, newWidth }) => void`              |              | The user has resized a column                                                            |
 
-| Property | Type   | Required? | Description                                                                                                                       |
-| :------- | :----- | :-------: | :-------------------------------------------------------------------------------------------------------------------------------- |
-| index    | Number |           | Row number                                                                                                                        |
-| style    | Object |           | Row style                                                                                                                         |
-| data     | Object |           | Additional row data `({dataList, rowProps})` where `dataList` is table data and rowProps is additional row properties (see below) |
+Mouse handlers:
 
-#### Additional row properties
+- `onHeaderClick`, `onHeaderDoubleClick`, `onHeaderMouseOver`, `onHeaderMouseOut`, `onHeaderRightClick`: `(event, { dataKey, columnIndex }) => void`
+- `onRowClick`, `onRowDoubleClick`, `onRowMouseOver`, `onRowMouseOut`, `onRowMouseDown`, `onRowMouseUp`, `onRowRightClick`: `(event, { rowIndex, rowData }) => void`
 
-Additional row properties are contained in row's `props.data.rowProps`
+### Methods
 
-| Property       | Type  | Required? | Description                                                                          |
-| :------------- | :---- | :-------: | :----------------------------------------------------------------------------------- |
-| columns        | array |           | Table columns array                                                                  |
-| rowClassName   | Func  |           | Row className determine function. <br>Function params: `(rowIndex)`.                 |
-| getRowWidth    | Func  |           | Get row actual width.                                                                |
-| getDataRowItem | Func  |           | Function to get cell value. <br>Function params: `({rowData, dataKey})`.             |
-| getColumnWidth | Func  |           | Function to get column width. <br>Function params: `(columnIndex)`.                  |
-| getDataRow     | Func  |           | Function to get row data item. <br>Function params: `(rowIndex)`.                    |
-| onClick        | Func  |           | onClick row handler. <br>Function params: `(event, { dataKey, columnIndex })`.       |
-| onDoubleClick  | Func  |           | onDoubleClick row handler. <br>Function params: `(event, { dataKey, columnIndex })`. |
-| onMouseOver    | Func  |           | onMouseOver row handler. <br>Function params: `(event, { dataKey, columnIndex })`.   |
-| onMouseOut     | Func  |           | onMouseOut row handler. <br>Function params: `(event, { dataKey, columnIndex })`.    |
-| onRightClick   | Func  |           | onRightClick row handler. <br>Function params: `(event, { dataKey, columnIndex })`.  |
+```tsx
+const table = useRef<TableRef>(null);
+// <Table ref={table} … />
+
+table.current?.scrollTo(300); // offset in pixels
+table.current?.scrollToItem(42, 'center'); // 'auto' (default), 'smart', 'center', 'start' or 'end'
+```
+
+`table.current.listOuter` is the scrolling element, or `null` while there are no rows.
+
+## `<Column />`
+
+| Prop                       | Type                                               | Description                                                                           |
+| -------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `label`                    | `ReactNode`                                        | Header text                                                                           |
+| `dataKey`                  | `string`                                           | Row field to show                                                                     |
+| `width`                    | `number`                                           | Initial width in pixels                                                               |
+| `cellRenderer`             | `({ dataKey, rowData, columnIndex }) => ReactNode` | Draws a cell. Wrap text in `<div className="VTCellContent">` for padding and ellipsis |
+| `columnHeaderCellRenderer` | `({ label, dataKey, columnIndex }) => ReactNode`   | Draws a header cell                                                                   |
+
+If the order of columns changes, give them a `key`: resized widths are stored by it.
+
+## Development
+
+Tests run in a real browser, so Google Chrome has to be installed.
+
+```sh
+npm install
+npm run dev     # demo with hot reload
+npm test
+npm run check   # everything CI runs: format, lint, types, tests, build, package
+```
 
 ## License
 
-MIT © [avin](https://github.com/avin)
+[MIT](LICENSE)
