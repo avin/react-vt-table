@@ -9,14 +9,8 @@ import { LiveTail } from './examples/LiveTail';
 import liveTailSource from './examples/LiveTail.tsx?raw';
 import { Requests } from './examples/Requests';
 import requestsSource from './examples/Requests.tsx?raw';
+import { Source } from './Source';
 import './style.css';
-
-const Source = ({ code }: { code: string }) => (
-  <details>
-    <summary>Source</summary>
-    <pre>{code}</pre>
-  </details>
-);
 
 const Example = (props: { title: string; code: string; text: ReactNode; children: ReactNode }) => (
   <section>

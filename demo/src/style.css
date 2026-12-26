@@ -8,6 +8,12 @@
   --accent: light-dark(#00695c, #5cc9b5);
   --warning: light-dark(#9a5b00, #e3a84a);
   --error: light-dark(#c02626, #ff7b72);
+  --code-comment: light-dark(#66717a, #8f9aa3);
+  --code-keyword: light-dark(#a3266f, #f08fc0);
+  --code-string: light-dark(#2f6b1f, #a5d28a);
+  --code-number: light-dark(#9a5b00, #e3a84a);
+  --code-function: light-dark(#1f5fae, #82b7f5);
+  --code-type: light-dark(#00695c, #5cc9b5);
   --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
 
   /* Theme of the table itself. */
